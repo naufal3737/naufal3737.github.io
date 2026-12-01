@@ -107,6 +107,26 @@
       border: 0;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--parchment);
+      color: var(--cobalt-deep);
+      border: 2px solid var(--cobalt-deep);
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+      outline: 2px solid var(--parchment);
+      outline-offset: 2px;
+    }
+
     .container {
       width: 100%;
       max-width: 1200px;
@@ -122,6 +142,12 @@
       background: var(--cobalt);
       color: var(--parchment);
       border-bottom: 1px solid var(--cobalt-deep);
+    }
+
+    .spec-header a:focus-visible,
+    .spec-header button:focus-visible {
+      outline: 2px solid var(--parchment);
+      outline-offset: 2px;
     }
 
     .spec-header-inner {
@@ -143,6 +169,7 @@
       letter-spacing: -0.02em;
       color: var(--parchment);
       white-space: nowrap;
+      padding: 4px 0;
     }
 
     .brand-signal {
@@ -153,11 +180,13 @@
       flex-shrink: 0;
     }
 
-    .brand-divider {
+    .brand-sub {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
       color: var(--cobalt-ink-muted);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 400;
+      padding-left: 10px;
+      border-left: 1px solid var(--cobalt-border);
     }
 
     .header-nav {
@@ -170,7 +199,7 @@
     }
 
     .header-nav a {
-      padding: 4px 0;
+      padding: 6px 0;
       border-bottom: 1px solid transparent;
       transition: color 0.16s ease, border-color 0.16s ease;
     }
@@ -190,11 +219,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: var(--radius);
       font-family: var(--font-body);
       font-size: 0.84rem;
       font-weight: 600;
+      line-height: 1.3;
       border: 1px solid var(--parchment);
       background: var(--parchment);
       color: var(--cobalt-deep);
@@ -207,9 +237,34 @@
       border-color: var(--stone);
     }
 
-    .header-btn:focus-visible {
-      outline: 2px solid var(--parchment);
-      outline-offset: 2px;
+    /* Mobile Sub-Nav (Hidden on Desktop) */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--cobalt-border);
+      background: var(--cobalt-deep);
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .mobile-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cobalt-ink-muted);
+      white-space: nowrap;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--parchment);
     }
 
     /* Buttons */
@@ -223,6 +278,8 @@
       font-family: var(--font-body);
       font-size: 0.9rem;
       font-weight: 600;
+      line-height: 1.5;
+      min-height: 44px;
       border: 1px solid transparent;
       cursor: pointer;
       transition: background-color 0.18s var(--ease-out-expo), color 0.18s var(--ease-out-expo), border-color 0.18s var(--ease-out-expo);
@@ -252,19 +309,6 @@
       border-color: var(--ink);
     }
 
-    .btn-quiet {
-      background: transparent;
-      color: var(--cobalt);
-      border-color: var(--rule-strong);
-      padding: 11px 13px;
-      font-size: 0.86rem;
-    }
-
-    .btn-quiet:hover {
-      background: var(--parchment);
-      border-color: var(--cobalt);
-    }
-
     .icon {
       width: 16px;
       height: 16px;
@@ -283,50 +327,25 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
       border-left: 1px solid var(--rule);
       border-right: 1px solid var(--rule);
       background: rgba(239, 236, 228, 0.72);
     }
 
     .hero-thesis {
-      padding: 56px 44px 48px;
+      padding: 48px 40px 42px;
       border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 32px;
-    }
-
-    .status-bar {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--amber-ink);
-      background: var(--amber-wash);
-      border: 1px solid var(--amber-border);
-      padding: 6px 11px;
-      border-radius: var(--radius);
-      align-self: flex-start;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 1px;
-      background: var(--amber-signal);
-      display: inline-block;
+      gap: 28px;
     }
 
     h1 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 4.1vw, 3.65rem);
+      font-size: clamp(2.3rem, 4vw, 3.55rem);
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.03em;
@@ -336,10 +355,35 @@
 
     .hero-lead {
       margin: 18px 0 0;
-      font-size: 1.04rem;
+      font-size: 1.03rem;
       color: var(--ink-muted);
       max-width: 58ch;
       line-height: 1.62;
+    }
+
+    .status-line {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--amber-ink);
+      background: var(--amber-wash);
+      border: 1px solid var(--amber-border);
+      padding: 6px 11px;
+      border-radius: var(--radius);
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+      background: var(--amber-signal);
+      flex-shrink: 0;
     }
 
     .hero-cta-group {
@@ -347,7 +391,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
     .hero-cta-row {
@@ -373,7 +417,7 @@
       align-items: center;
       gap: 5px;
       border-bottom: 1px solid var(--rule-strong);
-      padding-bottom: 2px;
+      padding: 4px 0;
       transition: border-color 0.15s ease, color 0.15s ease;
     }
 
@@ -382,11 +426,22 @@
       border-bottom-color: var(--cobalt-deep);
     }
 
+    .email-fallback {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: var(--parchment);
+      border: 1px solid var(--rule-strong);
+      padding: 6px 10px;
+      border-radius: var(--radius);
+    }
+
     .spec-meta-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--rule);
-      padding-top: 20px;
+      padding-top: 18px;
       gap: 16px;
     }
 
@@ -408,18 +463,18 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Production Index Block */
+    /* Production Index Block (Right Hero Column) */
     .dossier-index {
-      padding: 36px 32px;
+      padding: 36px 30px;
       background: var(--parchment);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 20px;
     }
 
     .index-group {
-      padding-bottom: 16px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -449,17 +504,14 @@
 
     .live-url-list a {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 10px;
+      padding: 10px 12px;
+      min-height: 44px;
       background: var(--stone);
       border: 1px solid var(--rule);
       border-radius: var(--radius);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--cobalt);
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
@@ -469,10 +521,44 @@
       color: var(--parchment);
     }
 
+    .site-domain {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      line-height: 1.3;
+    }
+
+    .site-desc {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.38;
+      margin-top: 2px;
+    }
+
+    .live-url-list a:hover .site-domain {
+      color: var(--parchment);
+    }
+
+    .live-url-list a:hover .site-desc {
+      color: var(--cobalt-ink-muted);
+    }
+
+    .live-url-list .icon {
+      margin-top: 2px;
+      color: var(--cobalt);
+    }
+
+    .live-url-list a:hover .icon {
+      color: var(--parchment);
+    }
+
     .index-kv {
       margin: 0;
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
 
     .index-kv dt {
@@ -486,16 +572,17 @@
 
     .index-kv dd {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.46;
     }
 
     /* Section Architecture */
     .dossier-section {
       padding: 72px 0;
       border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 76px;
     }
 
     .section-head {
@@ -526,7 +613,7 @@
       max-width: 50ch;
     }
 
-    /* Production Ledger (Refuses Generic Card Grid) */
+    /* Production Ledger */
     .ledger {
       border-top: 1px solid var(--rule);
     }
@@ -586,7 +673,7 @@
       font-weight: 600;
       color: var(--cobalt);
       border-bottom: 1px solid var(--cobalt);
-      padding-bottom: 2px;
+      padding: 4px 0;
     }
 
     .live-badge-link:hover {
@@ -826,6 +913,7 @@
     .sequence-list span {
       font-size: 0.9rem;
       color: var(--ink-muted);
+      display: block;
     }
 
     /* Committed Cobalt Closing Banner */
@@ -833,6 +921,7 @@
       background: var(--cobalt);
       color: var(--parchment);
       padding: 64px 0;
+      scroll-margin-top: 76px;
     }
 
     .closing-inner {
@@ -922,8 +1011,12 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 18px;
       font-weight: 500;
+    }
+
+    .footer-links a {
+      padding: 6px 0;
     }
 
     .footer-links a:hover {
@@ -976,14 +1069,32 @@
       .header-nav {
         display: none;
       }
-      .brand-divider {
+      .brand-sub {
         display: none;
+      }
+      .mobile-nav {
+        display: block;
+      }
+      .dossier-section,
+      .closing-band {
+        scroll-margin-top: 112px;
+      }
+      .header-btn {
+        min-height: 44px;
+        padding: 0 14px;
       }
       .hero-thesis {
         padding: 28px 18px;
       }
       .dossier-index {
         padding: 22px 18px;
+      }
+      .hero-profile-links a,
+      .live-badge-link,
+      .footer-links a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
       }
       .spec-meta-strip {
         grid-template-columns: 1fr;
@@ -1001,19 +1112,26 @@
       html {
         scroll-behavior: auto;
       }
-      .btn {
+      .btn,
+      .header-btn,
+      .header-nav a,
+      .hero-profile-links a,
+      .live-url-list a,
+      .ledger-row {
         transition: none;
       }
     }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="spec-header">
     <div class="container spec-header-inner">
       <a href="#" class="brand-mark">
         <span class="brand-signal" aria-hidden="true"></span>
         <span>Naufal Hanifian</span>
-        <span class="brand-divider">// FULL-STACK SYSTEMS</span>
+        <span class="brand-sub">Full-Stack Systems</span>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
@@ -1024,17 +1142,28 @@
       </nav>
 
       <div class="header-actions">
-        <a href="mailto:naufalhanifian@gmail.com?subject=Engineering%20Role%20or%20Sprint%20Inquiry" class="header-btn">
-          Email Scope
+        <a href="#contact" class="header-btn">
+          Contact
           <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" />
           </svg>
         </a>
       </div>
     </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <a href="#production-work">Work</a>
+        <a href="#engagement">Roles &amp; Sprints</a>
+        <a href="#capabilities">Stack</a>
+        <a href="./cv.html">Printable CV</a>
+      </div>
+    </nav>
   </header>
 
-  <main>
+  <main id="main-content">
+    <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+
     <section class="dossier-hero" aria-label="Introduction and live production index">
       <div class="container">
         <div class="hero-grid">
@@ -1045,26 +1174,36 @@
               </h1>
 
               <p class="hero-lead">
-                Full-stack web developer with 3+ years shipping production software for regional hospitals, B2B production teams, universities, and civic offices—from legacy REST API integrations to automated work-order/invoice PDFs and real-time order tracking.
+                Full-stack web developer with 3+ years shipping production software for regional hospitals, B2B production teams, universities, and civic offices—from legacy REST API integrations to automated work-order (SPK) and invoice PDFs with real-time order tracking.
               </p>
 
-              <div class="status-bar" style="margin-top: 20px;">
+              <div class="status-line">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span>AVAILABLE · REMOTE FULL-TIME &amp; SPRINTS · GMT+7</span>
+                <span>AVAILABLE · REMOTE FULL-TIME &amp; SPRINTS · GMT+7 (APAC / EU OVERLAP)</span>
               </div>
 
               <div class="hero-cta-group">
                 <div class="hero-cta-row">
-                  <a href="mailto:naufalhanifian@gmail.com?subject=Engineering%20Role%20or%20Sprint%20Inquiry" class="btn btn-primary">
-                    Email Your Scope
+                  <a href="mailto:naufalhanifian@gmail.com?subject=Engineering%20Role%20or%20Project%20Inquiry" class="btn btn-primary">
+                    Email Naufal
                     <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                       <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" />
                     </svg>
                   </a>
+                  <button type="button" class="btn btn-secondary js-copy-email" data-default-label="Copy Email">
+                    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <rect x="5" y="5" width="8" height="8" rx="1" />
+                      <path d="M3 11V3h8" stroke-linecap="square" />
+                    </svg>
+                    <span class="js-copy-label">Copy Email</span>
+                  </button>
                   <a href="./cv.html" class="btn btn-secondary">
                     View Printable CV
                   </a>
                 </div>
+                <p id="hero-email-fallback" class="email-fallback" hidden>
+                  Direct email: <strong>naufalhanifian@gmail.com</strong>
+                </p>
                 <div class="hero-profile-links">
                   <a href="https://github.com/naufal3737" target="_blank" rel="noopener noreferrer">
                     github.com/naufal3737
@@ -1088,23 +1227,26 @@
                 <span class="spec-cell-val">Laravel · React · TS</span>
               </div>
               <div>
-                <span class="spec-cell-label">Workflow</span>
-                <span class="spec-cell-val">Async-First · Daily PRs</span>
+                <span class="spec-cell-label">Collaboration</span>
+                <span class="spec-cell-val">Async-First · Daily Updates</span>
               </div>
               <div>
                 <span class="spec-cell-label">Engagement</span>
-                <span class="spec-cell-val">Full-Time &amp; $20/hr</span>
+                <span class="spec-cell-val">Full-Time &amp; Sprints</span>
               </div>
             </div>
           </div>
 
           <aside class="dossier-index" aria-label="Live production links and engineering profile">
             <div class="index-group">
-              <span class="index-heading">Live Shipped Sites</span>
+              <span class="index-heading">Live Shipped Sites (Indonesian Production)</span>
               <ul class="live-url-list">
                 <li>
                   <a href="https://boskaos.com/" target="_blank" rel="noopener noreferrer">
-                    <span>boskaos.com</span>
+                    <span>
+                      <span class="site-domain">boskaos.com</span>
+                      <span class="site-desc">B2B apparel storefront, automated work-order/invoice PDFs &amp; real-time tracker (ID)</span>
+                    </span>
                     <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                       <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
                     </svg>
@@ -1112,7 +1254,10 @@
                 </li>
                 <li>
                   <a href="https://mashdarinnurmubarak.com/" target="_blank" rel="noopener noreferrer">
-                    <span>mashdarinnurmubarak.com</span>
+                    <span>
+                      <span class="site-domain">mashdarinnurmubarak.com</span>
+                      <span class="site-desc">Foundation portal &amp; National ID (NIK) resident document workflow (ID)</span>
+                    </span>
                     <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                       <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
                     </svg>
@@ -1120,7 +1265,10 @@
                 </li>
                 <li>
                   <a href="https://desaparitbaru.com/" target="_blank" rel="noopener noreferrer">
-                    <span>desaparitbaru.com</span>
+                    <span>
+                      <span class="site-domain">desaparitbaru.com</span>
+                      <span class="site-desc">Village administration website, official letter templates &amp; backups (ID)</span>
+                    </span>
                     <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                       <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
                     </svg>
@@ -1133,11 +1281,15 @@
               <dl class="index-kv">
                 <div>
                   <dt>Verified Internal Systems</dt>
-                  <dd>Dr. Soedarso Hospital Pathology Lab REST API &amp; HRIS · WHO Child-Growth Mobile API · Nawasena LMS &amp; MBTI</dd>
+                  <dd>Dr. Soedarso Hospital Pathology Lab REST API &amp; HRIS · WHO Child-Growth Mobile API · Nawasena Online Exam &amp; MBTI Platform</dd>
                 </div>
                 <div>
-                  <dt>Location &amp; Billing</dt>
-                  <dd>Pontianak, Indonesia (GMT+7) · Wise direct transfer or Upwork Direct Contract</dd>
+                  <dt>Timezone &amp; Response</dt>
+                  <dd>Pontianak, Indonesia (GMT+7) · APAC &amp; EU morning overlap · Replies within 24h</dd>
+                </div>
+                <div>
+                  <dt>Direct Contact &amp; Billing</dt>
+                  <dd>naufalhanifian@gmail.com · Wise direct transfer or Upwork Direct Contract</dd>
                 </div>
               </dl>
             </div>
@@ -1146,10 +1298,10 @@
       </div>
     </section>
 
-    <section class="dossier-section" id="production-work">
+    <section class="dossier-section" id="production-work" aria-labelledby="heading-production-work">
       <div class="container">
         <div class="section-head">
-          <h2>Shipped Production Systems</h2>
+          <h2 id="heading-production-work">Shipped Production Systems</h2>
           <p class="section-summary">
             Verified applications built for live hospitals, apparel manufacturing operations, universities, and civic administrations.
           </p>
@@ -1158,30 +1310,30 @@
         <div class="ledger">
           <article class="ledger-row">
             <div class="ledger-meta">
-              <h3 class="ledger-org">Boskaos Pontianak</h3>
+              <div class="ledger-org">Boskaos Pontianak</div>
               <span class="ledger-period">OCT 2025 – SEP 2026 · FREELANCE</span>
               <span class="ledger-sector">B2B Operations &amp; Custom Apparel</span>
               <a class="live-badge-link" href="https://boskaos.com/" target="_blank" rel="noopener noreferrer">
-                boskaos.com
+                boskaos.com (ID)
                 <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                   <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
                 </svg>
               </a>
             </div>
             <div class="ledger-detail">
-              <h3>Storefront, Automated SPK/Invoice Generation &amp; Order Tracking</h3>
+              <h3>Storefront, Automated Work-Order (SPK) / Invoice Generation &amp; Order Tracking</h3>
               <p>
                 Built both the customer-facing web platform and the centralized operational backend that runs orders from down-payment verification through workshop production.
               </p>
               <ul class="ledger-bullets">
-                <li>Engineered automated SPK (work-order) and invoice PDF generation triggered immediately upon administrator confirmation of down payments.</li>
-                <li>Built customer-facing order-progress tracking with real-time Pusher interactions alongside internal CRM, partnerships, contracts, and executive trend dashboards.</li>
+                <li>Engineered automated work-order (SPK) and invoice PDF generation triggered immediately upon administrator confirmation of down payments.</li>
+                <li>Built customer-facing order-progress tracking with real-time Pusher WebSocket updates alongside internal CRM, partnerships, contracts, and executive trend dashboards.</li>
                 <li>Delivered product catalog, news, and testimonial publishing workflows inside one maintainable Laravel + React architecture.</li>
               </ul>
               <div class="tech-list">
                 <span class="tech-pill">Laravel</span>
                 <span class="tech-pill">React.js</span>
-                <span class="tech-pill">Pusher Real-Time</span>
+                <span class="tech-pill">Pusher WebSockets</span>
                 <span class="tech-pill">PDF Automation</span>
                 <span class="tech-pill">MySQL</span>
               </div>
@@ -1190,14 +1342,14 @@
 
           <article class="ledger-row">
             <div class="ledger-meta">
-              <h3 class="ledger-org">Dr. Soedarso Regional General Hospital</h3>
+              <div class="ledger-org">Dr. Soedarso Regional General Hospital</div>
               <span class="ledger-period">AUG 2024 – JUN 2026 · CONTRACT (CV. RUSABYTE)</span>
               <span class="ledger-sector">Healthcare · Internal Hospital Network</span>
             </div>
             <div class="ledger-detail">
               <h3>Anatomic Pathology Laboratory API Integration &amp; Hospital HRIS</h3>
               <p>
-                Two consecutive remote contracts delivering clinical laboratory software and human resource systems for a major regional general hospital.
+                Two consecutive remote contracts (22 months) delivering clinical laboratory software and human resource systems for a regional general hospital.
               </p>
               <ul class="ledger-bullets">
                 <li>Created a dedicated web system for the Anatomic Pathology Laboratory and wired it into legacy hospital systems through REST APIs for cross-department data flow.</li>
@@ -1215,9 +1367,9 @@
 
           <article class="ledger-row">
             <div class="ledger-meta">
-              <h3 class="ledger-org">FIK Psi Universitas Muhammadiyah Pontianak</h3>
+              <div class="ledger-org">Universitas Muhammadiyah Pontianak</div>
               <span class="ledger-period">AUG 2025 – OCT 2025 · FREELANCE</span>
-              <span class="ledger-sector">Health Tech &amp; Mobile Backend</span>
+              <span class="ledger-sector">Faculty of Psychology (FIK Psi) · Health Tech</span>
             </div>
             <div class="ledger-detail">
               <h3>WHO Child-Growth Monitoring Platform &amp; Mobile REST APIs</h3>
@@ -1240,23 +1392,23 @@
 
           <article class="ledger-row">
             <div class="ledger-meta">
-              <h3 class="ledger-org">Yayasan Mashdarinnur Mubarak</h3>
+              <div class="ledger-org">Yayasan Mashdarinnur Mubarak</div>
               <span class="ledger-period">AUG 2025 – SEP 2025 · FREELANCE</span>
               <span class="ledger-sector">Civic &amp; Foundation Administration</span>
               <a class="live-badge-link" href="https://mashdarinnurmubarak.com/" target="_blank" rel="noopener noreferrer">
-                mashdarinnurmubarak.com
+                mashdarinnurmubarak.com (ID)
                 <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                   <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
                 </svg>
               </a>
             </div>
             <div class="ledger-detail">
-              <h3>Foundation Portal &amp; NIK-Lookup Administrative Letter Workflow</h3>
+              <h3>Foundation Portal &amp; National ID (NIK) Administrative Letter Workflow</h3>
               <p>
                 Public organizational portal paired with a digital resident administrative-letter service replacing manual paperwork.
               </p>
               <ul class="ledger-bullets">
-                <li>Built NIK-based resident lookup with automated official document generation and multi-stage verification by neighborhood authorities.</li>
+                <li>Built National ID (NIK) resident lookup with automated official document generation and multi-stage verification by neighborhood authorities.</li>
                 <li>Delivered a responsive website and content management tools for foundation programs, activities, and announcements.</li>
               </ul>
               <div class="tech-list">
@@ -1286,10 +1438,10 @@
       </div>
     </section>
 
-    <section class="dossier-section engagement-band" id="engagement">
+    <section class="dossier-section engagement-band" id="engagement" aria-labelledby="heading-engagement">
       <div class="container">
         <div class="section-head">
-          <h2>Two Ways to Work Together</h2>
+          <h2 id="heading-engagement">Two Ways to Work Together</h2>
           <p class="section-summary">
             Whether you are hiring a remote full-stack engineer for your product team or need a scoped sprint shipped cleanly this week.
           </p>
@@ -1307,7 +1459,7 @@
               </p>
               <ul class="track-list">
                 <li>Comfortable inheriting production codebases, legacy APIs, and weekly sprint cadences (demonstrated across 22 months at Dr. Soedarso Hospital).</li>
-                <li>Strong async written communication (clean PR descriptions, clear trade-offs, daily status updates) with flexible overlap from GMT+7.</li>
+                <li>Strong async written communication (clear pull-request descriptions, trade-offs, daily status updates) with APAC and EU morning overlap from GMT+7.</li>
                 <li>Bachelor’s Degree in Information Systems (Universitas Tanjungpura, 2023); bilingual Indonesian &amp; English.</li>
               </ul>
             </div>
@@ -1333,8 +1485,8 @@
               </p>
               <ul class="track-list">
                 <li><strong>Bug-Fix &amp; API Sprints (2–4 days):</strong> Urgent Laravel/React debugging, broken PDF/invoice exports, webhooks, and third-party API integrations.</li>
-                <li><strong>Internal Tools &amp; Dashboards (1–2 weeks):</strong> Role-based CRUD portals, automated SPK/invoice workflows, order tracking, and reporting views.</li>
-                <li><strong>White-Label Agency Overflow:</strong> Clean Git PRs pushed directly into your repository on milestone or hourly terms.</li>
+                <li><strong>Internal Tools &amp; Dashboards (1–2 weeks):</strong> Role-based CRUD portals, automated work-order/invoice workflows, order tracking, and reporting views.</li>
+                <li><strong>White-Label Agency Overflow:</strong> Clean Git pull requests pushed directly into your repository on milestone or hourly terms.</li>
               </ul>
             </div>
             <div>
@@ -1342,7 +1494,7 @@
                 Transparent milestones · International billing via Wise direct transfer or Upwork Direct Contract.
               </div>
               <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="mailto:naufalhanifian@gmail.com?subject=Freelance%20Sprint%20Scope" class="btn btn-primary">Send Your Scope</a>
+                <a href="mailto:naufalhanifian@gmail.com?subject=Freelance%20Sprint%20Inquiry" class="btn btn-primary">Discuss a Sprint</a>
               </div>
             </div>
           </div>
@@ -1350,10 +1502,10 @@
       </div>
     </section>
 
-    <section class="dossier-section" id="capabilities">
+    <section class="dossier-section" id="capabilities" aria-labelledby="heading-capabilities">
       <div class="container">
         <div class="section-head">
-          <h2>Technical Specification &amp; Workflow</h2>
+          <h2 id="heading-capabilities">Technical Specification &amp; Workflow</h2>
           <p class="section-summary">
             The stack I ship in daily and how remote collaboration stays predictable across time zones.
           </p>
@@ -1377,11 +1529,11 @@
                 </tr>
                 <tr>
                   <th scope="row">Domain Track Record</th>
-                  <td>Healthcare (Hospital HRIS &amp; Pathology Lab), B2B Operations (SPK/Invoicing), Education (LMS &amp; MBTI Exams), Public Administration</td>
+                  <td>Healthcare (Hospital HRIS &amp; Pathology Lab), B2B Operations (Work-Orders &amp; Invoicing), Education (LMS &amp; MBTI Exams), Public Administration</td>
                 </tr>
                 <tr>
-                  <th scope="row">Location &amp; Languages</th>
-                  <td>Pontianak, West Kalimantan, Indonesia (GMT+7) · English &amp; Indonesian</td>
+                  <th scope="row">Location &amp; Overlap</th>
+                  <td>Pontianak, West Kalimantan, Indonesia (GMT+7 · APAC &amp; EU morning overlap) · English &amp; Indonesian</td>
                 </tr>
               </tbody>
             </table>
@@ -1392,22 +1544,22 @@
               <li>
                 <span class="seq-num">01</span>
                 <div>
-                  <strong>Share your brief, role, or repo</strong>
-                  <span>Email your requirements, bug list, or role details. I reply within 24 hours with clarifying technical questions and a concrete timeline.</span>
+                  <strong>Share your role, goal, or bug list</strong>
+                  <span>Send your job description, feature brief, or repo details to naufalhanifian@gmail.com. I reply within 24 hours with clarifying questions and a concrete timeline.</span>
                 </div>
               </li>
               <li>
                 <span class="seq-num">02</span>
                 <div>
-                  <strong>Agree on scope &amp; milestones</strong>
-                  <span>For sprints, we lock clear deliverables (50% deposit via Wise or Upwork Direct Contract). For full-time roles, happy to complete technical evaluations or a short intro call.</span>
+                  <strong>Confirm next step (Role or Sprint)</strong>
+                  <span><strong>Full-time roles:</strong> ready for technical review or a short intro call. <strong>Freelance sprints:</strong> clear milestone deliverables (50% deposit via Wise or Upwork Direct Contract).</span>
                 </div>
               </li>
               <li>
                 <span class="seq-num">03</span>
                 <div>
                   <strong>Daily visible progress</strong>
-                  <span>You get clean Git commits, tested user flows, and concise written or screen-recorded demo updates—no black-box silence.</span>
+                  <span>Clean Git commits, tested user flows, and concise written or screen-recorded demo updates—no black-box silence.</span>
                 </div>
               </li>
             </ol>
@@ -1416,28 +1568,28 @@
       </div>
     </section>
 
-    <section class="closing-band" id="contact">
+    <section class="closing-band" id="contact" aria-labelledby="heading-contact">
       <div class="container closing-inner">
         <div>
-          <h2>Need a full-stack engineer who ships without hand-holding?</h2>
+          <h2 id="heading-contact">Need a full-stack engineer who ships without hand-holding?</h2>
           <p>
-            Send over your role description, feature scope, or repo issue. Available immediately for remote full-time teams and international Laravel + React sprints.
+            Send over your role description, feature brief, or repo issue. Available immediately for remote full-time teams and international Laravel + React sprints.
           </p>
         </div>
         <div class="closing-actions">
           <div class="closing-btn-row">
-            <a href="mailto:naufalhanifian@gmail.com?subject=Engineering%20Role%20or%20Sprint%20Inquiry" class="btn btn-parchment">
+            <a href="mailto:naufalhanifian@gmail.com?subject=Engineering%20Role%20or%20Project%20Inquiry" class="btn btn-parchment">
               naufalhanifian@gmail.com
             </a>
-            <button type="button" id="copy-email-btn" class="btn btn-cobalt-outline">
+            <button type="button" id="copy-email-btn" class="btn btn-cobalt-outline js-copy-email" data-default-label="Copy Email">
               <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <rect x="5" y="5" width="8" height="8" rx="1" />
                 <path d="M3 11V3h8" stroke-linecap="square" />
               </svg>
-              <span id="copy-email-label">Copy Email</span>
+              <span class="js-copy-label">Copy Email</span>
             </button>
           </div>
-          <span class="closing-meta">GMT+7 · Replies within 24h · Wise &amp; Upwork ready</span>
+          <span class="closing-meta">GMT+7 (APAC / EU overlap) · Replies within 24h · Wise &amp; Upwork ready</span>
         </div>
       </div>
     </section>
@@ -1452,26 +1604,38 @@
         <a href="https://www.linkedin.com/in/naufal-hanifian-600580262" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://boskaos.com/" target="_blank" rel="noopener noreferrer">boskaos.com</a>
         <a href="https://mashdarinnurmubarak.com/" target="_blank" rel="noopener noreferrer">mashdarinnurmubarak.com</a>
+        <a href="https://desaparitbaru.com/" target="_blank" rel="noopener noreferrer">desaparitbaru.com</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const copyBtn = document.getElementById('copy-email-btn');
-    const copyLabel = document.getElementById('copy-email-label');
-    if (copyBtn && copyLabel) {
-      copyBtn.addEventListener('click', async () => {
+    const EMAIL = 'naufalhanifian@gmail.com';
+    const copyButtons = document.querySelectorAll('.js-copy-email');
+    const statusRegion = document.getElementById('copy-status');
+    const heroFallback = document.getElementById('hero-email-fallback');
+
+    copyButtons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const label = btn.querySelector('.js-copy-label');
+        const defaultText = btn.dataset.defaultLabel || 'Copy Email';
         try {
-          await navigator.clipboard.writeText('naufalhanifian@gmail.com');
-          copyLabel.textContent = 'Copied to Clipboard';
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            throw new Error('Clipboard API unavailable');
+          }
+          await navigator.clipboard.writeText(EMAIL);
+          if (label) label.textContent = 'Copied!';
+          if (statusRegion) statusRegion.textContent = 'Email address ' + EMAIL + ' copied to clipboard.';
           setTimeout(() => {
-            copyLabel.textContent = 'Copy Email';
+            if (label) label.textContent = defaultText;
           }, 2200);
         } catch {
-          window.location.href = 'mailto:naufalhanifian@gmail.com';
+          if (heroFallback) heroFallback.hidden = false;
+          if (label) label.textContent = EMAIL;
+          if (statusRegion) statusRegion.textContent = 'Clipboard unavailable. Direct email: ' + EMAIL;
         }
       });
-    }
+    });
   </script>
 </body>
 </html>

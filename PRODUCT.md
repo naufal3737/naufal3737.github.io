@@ -32,8 +32,8 @@ A full-stack Laravel + React/TypeScript engineer who builds systems businesses a
 ## Capabilities and Constraints
 
 - **Must preserve:** All factual work history, real live URLs (`boskaos.com`, `mashdarinnurmubarak.com`, `desaparitbaru.com`), GitHub (`github.com/naufal3737`), LinkedIn, email (`naufalhanifian@gmail.com`), and standalone printable `cv.html`.
-- **Pricing framing:** Dual-track friendly—lead with engineering capabilities and shipped systems, keep engagement & rate framing lighter/flexible (available for remote full-time roles and fixed-scope sprints / hourly overflow from $20/hr) rather than rigid agency pricing tables that alienate full-time recruiters.
-- **Interactive proof:** Include an interactive architecture/workflow showcase (clearly labeled as an interactive demo/simulation, never fake client data) demonstrating Laravel + React system design (e.g., DP-confirmed SPK/invoice & Pusher event flow or Hospital Legacy API integration flow).
+- **Pricing framing:** Dual-track friendly—lead with engineering capabilities and shipped systems, keep the hero rate-neutral (`Full-Time & Sprints`) and place flexible freelance rate framing (`from $20/hr or fixed`) inside the Freelance Sprint engagement section so full-time recruiters aren't anchored low.
+- **Direct live proof:** Lead the right hero column with verified, clickable live production sites (each with a concise English operational description and `(ID)` indicator), verified internal systems, timezone overlap, and direct email/billing info—no simulated walkthrough widgets.
 - **Zero fabrication:** Never invent client testimonials, star ratings, fake user counts, fake revenue metrics, or unverified company logos.
 - **Zero-cost static constraint:** Must run cleanly as static files on GitHub Pages with fast load times and no backend server required.
 

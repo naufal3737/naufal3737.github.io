@@ -4,105 +4,209 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Naufal Hanifian — Full-Stack Web Developer CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    @page {
-      size: A4;
-      margin: 12mm 14mm;
+    :root {
+      color-scheme: light;
+      --stone: #efece4;
+      --parchment: #f7f5ef;
+      --cobalt: #1b3b8c;
+      --cobalt-deep: #132b68;
+      --cobalt-ink-muted: #d7e1f7;
+      --ink: #14161a;
+      --ink-muted: #43464e;
+      --rule: #cfc9bc;
+      --radius: 2px;
+      --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
     }
 
-    * {
+    @page {
+      size: A4;
+      margin: 11mm 13mm;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--cobalt);
+      color: var(--parchment);
     }
 
     body {
       margin: 0;
-      padding: 24px;
-      background: #e2e8f0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
-      color: #0f172a;
+      padding: 20px 16px 40px;
+      background: var(--stone);
+      font-family: var(--font-body);
+      color: var(--ink);
       font-size: 9.5pt;
-      line-height: 1.42;
+      line-height: 1.44;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
     }
 
     .toolbar {
-      max-width: 210mm;
-      margin: 0 auto 14px;
+      width: min(100%, 210mm);
+      margin: 0 auto 16px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      gap: 12px;
+      background: var(--cobalt);
+      color: var(--parchment);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--cobalt-deep);
+      font-size: 0.85rem;
     }
 
-    .toolbar button {
-      background: #10b981;
-      color: #0f172a;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
+    .toolbar a:focus-visible,
+    .toolbar button:focus-visible {
+      outline: 2px solid var(--parchment);
+      outline-offset: 2px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 10px;
+      border: 1px solid #3556ab;
+      border-radius: var(--radius);
+      color: var(--parchment);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      background: var(--cobalt-deep);
+      border-color: var(--parchment);
+    }
+
+    .print-tip {
+      color: var(--cobalt-ink-muted);
+      font-size: 0.8rem;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      background: var(--parchment);
+      color: var(--cobalt-deep);
+      border: 1px solid var(--parchment);
+      padding: 0 14px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      background: var(--stone);
+      border-color: var(--stone);
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .page {
-      width: 210mm;
+      width: min(100%, 210mm);
       min-height: 297mm;
       margin: 0 auto;
-      background: #ffffff;
-      padding: 14mm 15mm;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      background: var(--parchment);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 13mm 14mm;
     }
 
-    header {
-      border-bottom: 1.5px solid #0f172a;
+    .cv-header {
+      border-bottom: 2px solid var(--ink);
       padding-bottom: 10px;
       margin-bottom: 12px;
     }
 
     h1 {
       margin: 0;
+      font-family: var(--font-display);
       font-size: 20pt;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink);
     }
 
     .role {
-      font-size: 10.5pt;
-      font-weight: 600;
-      color: #0f766e;
-      margin: 2px 0 6px;
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--cobalt);
+      margin: 3px 0 7px;
     }
 
     .contact-line {
-      font-size: 8.6pt;
-      color: #334155;
+      font-size: 8.5pt;
+      color: var(--ink-muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 12px;
+      gap: 4px 12px;
     }
 
     .contact-line a {
-      color: #0f172a;
+      color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px dotted #94a3b8;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .contact-line a:hover {
+      color: var(--cobalt);
+      border-bottom-color: var(--cobalt);
     }
 
     h2 {
-      font-size: 9.5pt;
+      font-family: var(--font-mono);
+      font-size: 8.4pt;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #0f766e;
-      border-bottom: 1px solid #cbd5e1;
+      color: var(--cobalt);
+      border-bottom: 1px solid var(--rule);
       padding-bottom: 3px;
       margin: 12px 0 7px;
     }
 
     .summary {
       margin: 0;
-      color: #1e293b;
+      color: var(--ink);
     }
 
     .skills-grid {
@@ -112,7 +216,7 @@
     }
 
     .skills-grid strong {
-      color: #0f172a;
+      color: var(--ink);
     }
 
     .job {
@@ -127,30 +231,39 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 4px 10px;
     }
 
     .job-title {
       font-weight: 700;
-      font-size: 9.8pt;
+      font-size: 9.6pt;
+      color: var(--ink);
     }
 
     .job-org {
-      color: #334155;
+      color: var(--ink-muted);
       font-weight: 500;
     }
 
     .job-meta {
-      font-size: 8.5pt;
-      color: #475569;
+      font-family: var(--font-mono);
+      font-size: 7.8pt;
+      color: var(--ink-muted);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .job-link {
-      font-size: 8.3pt;
-      color: #0f766e;
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      color: var(--cobalt);
       text-decoration: none;
       font-weight: 600;
+    }
+
+    .job-link:hover {
+      text-decoration: underline;
     }
 
     ul {
@@ -160,20 +273,72 @@
 
     li {
       margin-bottom: 2.5px;
-      color: #1e293b;
+      color: var(--ink);
     }
 
     .bottom-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 20px;
+      gap: 8px 20px;
       margin-top: 4px;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 12px 12px 28px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .toolbar {
+        padding: 12px;
+      }
+      .back-link,
+      .print-btn {
+        min-height: 44px;
+      }
+      .print-tip {
+        display: none;
+      }
+      .page {
+        min-height: auto;
+        padding: 20px 16px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+      .role {
+        font-size: 0.95rem;
+      }
+      .contact-line {
+        font-size: 0.85rem;
+        gap: 6px 12px;
+      }
+      .contact-line a {
+        padding: 4px 0;
+      }
+      h2 {
+        font-size: 0.78rem;
+        margin-top: 18px;
+      }
+      .job-title {
+        font-size: 0.96rem;
+      }
+      .job-meta {
+        font-size: 0.78rem;
+      }
+      .skills-grid {
+        font-size: 0.9rem;
+        gap: 6px;
+      }
     }
 
     @media print {
       body {
         background: #ffffff;
         padding: 0;
+        font-size: 9.5pt;
+        line-height: 1.42;
       }
       .toolbar {
         display: none;
@@ -183,51 +348,54 @@
         min-height: auto;
         margin: 0;
         padding: 0;
-        box-shadow: none;
+        background: #ffffff;
+        border: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <span>Tip: Click <strong>Save as PDF</strong> → A4 → Margins: None → Background graphics ON</span>
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
-  </div>
+  <nav class="toolbar" aria-label="Document actions">
+    <div class="toolbar-left">
+      <a href="./index.html" class="back-link">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M13 8H3M7 4L3 8l4 4" stroke-linecap="square" />
+        </svg>
+        Back to Portfolio
+      </a>
+      <span class="print-tip">Print tip: Save as PDF · A4 · Default margins · Background graphics ON</span>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </nav>
 
-  <div class="page">
-    <header>
+  <main class="page">
+    <header class="cv-header">
       <h1>Naufal Hanifian</h1>
       <div class="role">Full-Stack Web Developer · Laravel · React.js · TypeScript · REST APIs</div>
       <div class="contact-line">
         <span>Pontianak, Indonesia (GMT+7 · Remote)</span>
-        <span>•</span>
         <a href="mailto:naufalhanifian@gmail.com">naufalhanifian@gmail.com</a>
-        <span>•</span>
-        <a href="https://github.com/naufal3737">github.com/naufal3737</a>
-        <span>•</span>
-        <a href="https://www.linkedin.com/in/naufal-hanifian-600580262">linkedin.com/in/naufal-hanifian-600580262</a>
+        <a href="https://github.com/naufal3737" target="_blank" rel="noopener noreferrer">github.com/naufal3737</a>
+        <a href="https://www.linkedin.com/in/naufal-hanifian-600580262" target="_blank" rel="noopener noreferrer">linkedin.com/in/naufal-hanifian-600580262</a>
       </div>
-      <div class="contact-line" style="margin-top:3px;">
+      <div class="contact-line" style="margin-top:4px;">
         <span><strong>Portfolio &amp; Live Work:</strong></span>
-        <a href="https://naufal3737.github.io/">naufal3737.github.io</a>
-        <span>·</span>
-        <a href="https://boskaos.com/">boskaos.com</a>
-        <span>·</span>
-        <a href="https://mashdarinnurmubarak.com/">mashdarinnurmubarak.com</a>
-        <span>·</span>
-        <a href="https://desaparitbaru.com/">desaparitbaru.com</a>
+        <a href="https://naufal3737.github.io/" target="_blank" rel="noopener noreferrer">naufal3737.github.io</a>
+        <a href="https://boskaos.com/" target="_blank" rel="noopener noreferrer">boskaos.com</a>
+        <a href="https://mashdarinnurmubarak.com/" target="_blank" rel="noopener noreferrer">mashdarinnurmubarak.com</a>
+        <a href="https://desaparitbaru.com/" target="_blank" rel="noopener noreferrer">desaparitbaru.com</a>
       </div>
     </header>
 
-    <section>
-      <h2>Summary</h2>
+    <section aria-labelledby="cv-summary">
+      <h2 id="cv-summary">Summary</h2>
       <p class="summary">
-        Full-stack web developer with 3+ years of production experience building business operations dashboards, automated PDF/invoice workflows, and third-party API integrations using <strong>Laravel, PHP, React.js, TypeScript, MySQL, and PostgreSQL</strong>. Proven track record shipping clinical hospital systems, B2B internal tools, and public-sector portals in remote, async-first workflows.
+        Full-stack web developer with 3+ years of production experience building business operations dashboards, automated work-order (SPK) and invoice PDF workflows, and third-party API integrations using <strong>Laravel, PHP, React.js, TypeScript, MySQL, and PostgreSQL</strong>. Proven track record shipping clinical hospital systems, B2B internal tools, and public-sector portals in remote, async-first workflows.
       </p>
     </section>
 
-    <section>
-      <h2>Technical Skills</h2>
+    <section aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Technical Skills</h2>
       <div class="skills-grid">
         <div><strong>Backend:</strong> PHP, Laravel, REST API Design &amp; Integration, Automated PDF/Document Generation, Real-Time Events (Pusher)</div>
         <div><strong>Frontend:</strong> React.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Bootstrap, Responsive UI</div>
@@ -235,20 +403,20 @@
       </div>
     </section>
 
-    <section>
-      <h2>Selected Production Experience</h2>
+    <section aria-labelledby="cv-experience">
+      <h2 id="cv-experience">Selected Production Experience</h2>
 
       <div class="job">
         <div class="job-header">
           <div>
             <span class="job-title">Full-Stack Web Developer</span>
             <span class="job-org"> — Boskaos Pontianak (Contract / Freelance)</span>
-            <a class="job-link" href="https://boskaos.com/"> [boskaos.com]</a>
+            <a class="job-link" href="https://boskaos.com/" target="_blank" rel="noopener noreferrer"> [boskaos.com]</a>
           </div>
           <span class="job-meta">Oct 2025 – Sep 2026</span>
         </div>
         <ul>
-          <li>Built the public company website (catalog, news, testimonials) with real-time Pusher interactions.</li>
+          <li>Built the public company website (catalog, news, testimonials) with real-time Pusher WebSocket interactions.</li>
           <li>Engineered a centralized operations platform covering CRM, contracts, partnerships, and internal workflows.</li>
           <li>Automated work-order (SPK) and invoice PDF generation triggered upon down-payment confirmation, alongside customer order tracking and admin analytics dashboards.</li>
         </ul>
@@ -272,7 +440,7 @@
         <div class="job-header">
           <div>
             <span class="job-title">Full-Stack Web Developer</span>
-            <span class="job-org"> — FIK Psi Universitas Muhammadiyah Pontianak (Freelance)</span>
+            <span class="job-org"> — Faculty of Psychology (FIK Psi), Universitas Muhammadiyah Pontianak</span>
           </div>
           <span class="job-meta">Aug 2025 – Oct 2025 · Remote</span>
         </div>
@@ -287,12 +455,12 @@
           <div>
             <span class="job-title">Full-Stack Web Developer</span>
             <span class="job-org"> — Yayasan Mashdarinnur Mubarak (Freelance)</span>
-            <a class="job-link" href="https://mashdarinnurmubarak.com/"> [mashdarinnurmubarak.com]</a>
+            <a class="job-link" href="https://mashdarinnurmubarak.com/" target="_blank" rel="noopener noreferrer"> [mashdarinnurmubarak.com]</a>
           </div>
           <span class="job-meta">Aug 2025 – Sep 2025 · Remote</span>
         </div>
         <ul>
-          <li>Delivered a responsive foundation website and resident NIK-lookup administrative-letter workflow with automated document generation and multi-step authority verification.</li>
+          <li>Delivered a responsive foundation website and National ID (NIK) resident administrative-letter workflow with automated document generation and multi-step authority verification.</li>
         </ul>
       </div>
 
@@ -301,7 +469,7 @@
           <div>
             <span class="job-title">Full-Stack Web Developer</span>
             <span class="job-org"> — Independent Clients &amp; Desa Parit Baru</span>
-            <a class="job-link" href="https://desaparitbaru.com/"> [desaparitbaru.com]</a>
+            <a class="job-link" href="https://desaparitbaru.com/" target="_blank" rel="noopener noreferrer"> [desaparitbaru.com]</a>
           </div>
           <span class="job-meta">Dec 2022 – Present</span>
         </div>
@@ -324,13 +492,13 @@
       </div>
     </section>
 
-    <section>
-      <h2>Education &amp; Languages</h2>
+    <section aria-labelledby="cv-edu">
+      <h2 id="cv-edu">Education &amp; Languages</h2>
       <div class="bottom-row">
-        <div><strong>Universitas Tanjungpura</strong> — Bachelor's Degree in Information Systems (Jul 2023)</div>
+        <div><strong>Universitas Tanjungpura</strong> — Bachelor’s Degree in Information Systems (Jul 2023)</div>
         <div><strong>Languages:</strong> English (Working Proficiency) · Indonesian (Native)</div>
       </div>
     </section>
-  </div>
+  </main>
 </body>
 </html>

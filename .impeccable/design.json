@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T14:00:00Z",
+  "generatedAt": "2026-12-01T14:32:00Z",
   "title": "Design System: Naufal Hanifian Portfolio",
   "extensions": {
     "colorMeta": {
@@ -28,14 +28,14 @@
       "headline": { "displayName": "Headline", "purpose": "Major section titles over 2px ink rules." },
       "title": { "displayName": "Title", "purpose": "Organization names and dual-track headings." },
       "body": { "displayName": "Body", "purpose": "Editorial narrative and engineering evidence (58-68ch)." },
-      "label": { "displayName": "Mono Data", "purpose": "Dates, API routes, HTTP statuses, JSON payloads, and stage numbers." }
+      "label": { "displayName": "Mono Data", "purpose": "Dates, domains, availability tags, sequence numbers, and stack pills." }
     },
     "shadows": [],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Pipeline progress beam and interactive state transitions."
+        "purpose": "Button and interactive row hover transitions."
       }
     ],
     "breakpoints": [
@@ -49,88 +49,89 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary cobalt CTA for high-intent outreach actions.",
-      "html": "<a href=\"#\" class=\"ds-btn-primary\">Email Your Scope<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M3 8h10M9 4l4 4-4 4\" stroke-linecap=\"square\"/></svg></a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #1b3b8c; color: #f7f5ef; border: 1px solid #1b3b8c; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #132b68; border-color: #132b68; } .ds-btn-primary:focus-visible { outline: 2px solid #1b3b8c; outline-offset: 2px; }"
+      "description": "Primary cobalt CTA for direct outreach.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Email Naufal<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M3 8h10M9 4l4 4-4 4\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 11px 16px; background: #1b3b8c; color: #f7f5ef; border: 1px solid #1b3b8c; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #132b68; border-color: #132b68; } .ds-btn-primary:focus-visible { outline: 2px solid #1b3b8c; outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Parchment secondary button with 1px hairline border.",
-      "html": "<a href=\"#\" class=\"ds-btn-secondary\">View Printable CV</a>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #f7f5ef; color: #14161a; border: 1px solid #9f988a; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: background-color 0.18s, border-color 0.18s; } .ds-btn-secondary:hover { background: #e4dfd3; border-color: #14161a; } .ds-btn-secondary:focus-visible { outline: 2px solid #1b3b8c; outline-offset: 2px; }"
+      "description": "Parchment secondary button used for Copy Email and View Printable CV.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Copy Email</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 11px 16px; background: #f7f5ef; color: #14161a; border: 1px solid #9f988a; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.18s, border-color 0.18s; } .ds-btn-secondary:hover { background: #e4dfd3; border-color: #14161a; } .ds-btn-secondary:focus-visible { outline: 2px solid #1b3b8c; outline-offset: 2px; }"
     },
     {
       "name": "Specification Header Bar",
       "kind": "nav",
       "refersTo": "spec-header",
-      "description": "Sticky full-bleed cobalt header carrying brand identity, section navigation, and primary CTA.",
-      "html": "<div class=\"ds-spec-header\"><span class=\"ds-brand\"><span class=\"ds-dot\"></span>Naufal Hanifian <span class=\"ds-div\">// FULL-STACK SYSTEMS</span></span><a href=\"#\" class=\"ds-hdr-cta\">Email Scope</a></div>",
-      "css": ".ds-spec-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #1b3b8c; color: #f7f5ef; border-bottom: 1px solid #132b68; font-family: 'Bricolage Grotesque', sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; } .ds-dot { width: 9px; height: 9px; background: #d96b16; border-radius: 1px; } .ds-div { font-family: 'Azeret Mono', monospace; font-size: 0.76rem; color: #d7e1f7; font-weight: 400; } .ds-hdr-cta { background: #f7f5ef; color: #132b68; padding: 7px 14px; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.84rem; font-weight: 600; text-decoration: none; }"
+      "description": "Sticky full-bleed cobalt header with parchment focus rings and mobile secondary nav.",
+      "html": "<div class=\"ds-spec-header\"><span class=\"ds-brand\"><span class=\"ds-dot\"></span>Naufal Hanifian <span class=\"ds-sub\">Full-Stack Systems</span></span><a href=\"#\" class=\"ds-hdr-cta\">Contact</a></div>",
+      "css": ".ds-spec-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #1b3b8c; color: #f7f5ef; border-bottom: 1px solid #132b68; font-family: 'Bricolage Grotesque', sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; } .ds-dot { width: 9px; height: 9px; background: #d96b16; border-radius: 1px; } .ds-sub { font-family: 'Public Sans', sans-serif; font-size: 0.82rem; font-weight: 500; color: #d7e1f7; padding-left: 10px; border-left: 1px solid #3556ab; } .ds-hdr-cta { background: #f7f5ef; color: #132b68; padding: 8px 14px; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.84rem; font-weight: 600; text-decoration: none; }"
     },
     {
-      "name": "Pipeline Stage Control",
+      "name": "Live Shipped Site Row",
       "kind": "custom",
-      "refersTo": "pipeline-stage",
-      "description": "Interactive architectural pipeline node toggling between drafting stone and active blueprint cobalt.",
-      "html": "<div class=\"ds-stage-pair\"><button class=\"ds-stage ds-stage-active\"><span class=\"ds-idx\">STAGE 01</span><span class=\"ds-name\">Confirm DP</span><span class=\"ds-layer\">Laravel Policy</span></button><button class=\"ds-stage\"><span class=\"ds-idx\">STAGE 02</span><span class=\"ds-name\">Generate PDFs</span><span class=\"ds-layer\">Queued Job</span></button></div>",
-      "css": ".ds-stage-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ds-stage { text-align: left; padding: 10px; border: 1px solid #cfc9bc; border-radius: 2px; background: #efece4; color: #14161a; display: flex; flex-direction: column; gap: 4px; cursor: pointer; font-family: 'Public Sans', sans-serif; } .ds-stage-active { background: #1b3b8c; border-color: #1b3b8c; color: #f7f5ef; } .ds-idx { font-family: 'Azeret Mono', monospace; font-size: 0.68rem; font-weight: 600; opacity: 0.8; } .ds-name { font-size: 0.82rem; font-weight: 700; } .ds-layer { font-family: 'Azeret Mono', monospace; font-size: 0.67rem; color: #9c4304; } .ds-stage-active .ds-layer { color: #ffd3a8; }"
+      "refersTo": "live-site-row",
+      "description": "Hero proof link pairing a live domain with a 1-line English operational descriptor and cobalt hover inversion.",
+      "html": "<a href=\"#\" class=\"ds-site-row\"><span><span class=\"ds-site-domain\">boskaos.com</span><span class=\"ds-site-desc\">B2B apparel storefront, automated SPK/invoice PDFs &amp; real-time tracker (ID)</span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M5 11L11 5M6 5h5v5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-site-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #efece4; border: 1px solid #cfc9bc; border-radius: 2px; text-decoration: none; color: #1b3b8c; transition: background-color 0.15s, border-color 0.15s, color 0.15s; } .ds-site-domain { display: block; font-family: 'Azeret Mono', monospace; font-size: 0.78rem; font-weight: 600; } .ds-site-desc { display: block; font-family: 'Public Sans', sans-serif; font-size: 0.79rem; color: #43464e; margin-top: 2px; } .ds-site-row:hover { background: #1b3b8c; border-color: #1b3b8c; color: #f7f5ef; } .ds-site-row:hover .ds-site-desc { color: #d7e1f7; }"
     },
     {
       "name": "Status Availability Strip",
       "kind": "chip",
-      "refersTo": "pipeline-stage",
-      "description": "Warm amber availability indicator and simulated-demo disclosure tag.",
-      "html": "<span class=\"ds-status\"><span class=\"ds-status-dot\"></span>AVAILABLE NOW · REMOTE FULL-TIME &amp; SPRINT CONTRACTS</span>",
-      "css": ".ds-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; background: #fbf1e6; color: #9c4304; border: 1px solid #e5b78c; border-radius: 2px; font-family: 'Azeret Mono', monospace; font-size: 0.74rem; font-weight: 500; } .ds-status-dot { width: 8px; height: 8px; background: #d96b16; border-radius: 1px; }"
+      "refersTo": "live-site-row",
+      "description": "Warm amber availability indicator with non-wrapping leading signal square.",
+      "html": "<span class=\"ds-status\"><span class=\"ds-status-dot\"></span>AVAILABLE · REMOTE FULL-TIME &amp; SPRINTS · GMT+7 (APAC / EU OVERLAP)</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 9px; padding: 6px 11px; background: #fbf1e6; color: #9c4304; border: 1px solid #e5b78c; border-radius: 2px; font-family: 'Azeret Mono', monospace; font-size: 0.74rem; font-weight: 500; } .ds-status-dot { width: 8px; height: 8px; background: #d96b16; border-radius: 1px; flex-shrink: 0; }"
     }
   ],
   "narrative": {
     "northStar": "The Production Work-Order Dossier",
-    "overview": "This portfolio treats software engineering proof like a real industrial specification sheet and workshop work-order (SPK) dossier rather than a soft SaaS marketing page. It pairs warm unbleached drafting stock with full-bleed structural blueprint cobalt, sharp mechanical corners, and an interactive architecture walkthrough directly inside the first viewport. It intentionally rejects both generic white-and-teal SaaS card grids and dark neon cyberpunk developer portfolios. Structure comes from 1px drafting hairlines, tonal paper layering, tabular engineering metadata, and direct live-system evidence.",
+    "overview": "This portfolio and its companion printable CV (cv.html) treat software engineering proof like an architectural specification sheet and workshop work-order dossier rather than a soft SaaS marketing page. Both surfaces share warm unbleached drafting stock, full-bleed structural blueprint cobalt, sharp mechanical corners, and 1px hairline drafting structure. It intentionally rejects both generic white-and-teal SaaS card grids and dark neon cyberpunk developer portfolios.",
     "keyCharacteristics": [
       "Warm unbleached drafting-paper ground paired with full-bleed blueprint-cobalt specification bands",
       "Flat tonal layering and crisp 1px hairline rules instead of soft blur drop shadows",
-      "Interactive architecture pipeline workbench in the hero clearly marked as simulated data",
-      "Asymmetric production ledger rows replacing generic equal-size project cards"
+      "Direct live-site proof index in the hero with concise English operational descriptors",
+      "Asymmetric production ledger rows replacing generic equal-size project cards",
+      "Unified visual system across both index.html and screen-viewed cv.html (crisp white A4 in print)"
     ],
     "rules": [
       {
         "name": "The Tinted-On-Cobalt Rule",
-        "body": "Secondary text on Blueprint Cobalt surfaces always uses Cobalt Ink Muted (cobalt-ink-muted), never neutral gray.",
+        "body": "Secondary text on Blueprint Cobalt surfaces always uses Cobalt Ink Muted (cobalt-ink-muted), never neutral gray, and :focus-visible outlines inside cobalt containers always flip to Drafting Parchment (drafting-parchment).",
         "section": "colors"
       },
       {
         "name": "The Signal-Only Amber Rule",
-        "body": "Signal Amber appears exclusively on live availability indicators, simulated-demo disclosure tags, and stage layer labels—never as decorative section fills or large headlines.",
+        "body": "Signal Amber appears exclusively on live availability indicators—never as decorative section fills or large headlines.",
         "section": "colors"
       },
       {
         "name": "The Heading-Leads Rule",
-        "body": "Never place an eyebrow or kicker above any h1 or h2. Headings carry their own authority; availability badges sit beneath the thesis or inside metadata strips.",
+        "body": "Never place an eyebrow or kicker above any h1 or h2. Headings carry their own authority; availability strips sit beneath the lead copy.",
         "section": "typography"
       },
       {
         "name": "The Real-Data Mono Rule",
-        "body": "Azeret Mono is reserved for genuine data (dates, routes, status codes, JSON, stage numbers, stack pills)—never as decorative body copy.",
+        "body": "Azeret Mono is reserved for genuine data (dates, domains, availability tags, sequence numbers, stack pills)—never decorative header subtitles or body copy.",
         "section": "typography"
       },
       {
         "name": "The Zero-Blur Dossier Rule",
-        "body": "Depth comes from paper tone and 1px hairline structure, never from floating SaaS cards or offset block shadows.",
+        "body": "Depth comes from paper tone and 1px hairline structure, never from floating SaaS cards or soft drop shadows.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep every browser surface themed (cobalt ::selection, custom stone/cobalt scrollbar, tabular-nums on dates/indices, visible 2px focus rings).",
-      "Do label every demonstration widget explicitly as simulated data and preserve 100% factual accuracy on shipped systems.",
-      "Do preserve flat tonal layering and 1px hairline dividers when adding future case studies or pages."
+      "Do keep every browser surface themed (cobalt ::selection, custom stone/cobalt scrollbar, tabular-nums on dates/indices, visible 2px focus rings with high contrast on both light and cobalt grounds).",
+      "Do keep cv.html visually unified with index.html on screen and fluid down to 390px mobile while printing cleanly to A4.",
+      "Do keep at least 44px touch targets on mobile interactive controls and scroll-margin-top on anchored sections."
     ],
     "donts": [
-      "Don't add eyebrows/kickers above headings or convert the production ledger back into equal-size floating SaaS cards.",
-      "Don't introduce gradients, neon glow, glassmorphism, soft drop shadows, or Unicode symbols in place of drawn SVG icons.",
-      "Don't invent client testimonials, star ratings, or unverified metrics."
+      "Don't add eyebrows/kickers above headings, decorative monospace in brand headers, or equal-size floating SaaS cards.",
+      "Don't use justify-content: space-between on sparse multi-block columns in a way that opens blank vertical voids.",
+      "Don't hide naufalhanifian@gmail.com or Copy Email exclusively behind mailto: links or bottom-of-page scroll depth."
     ]
   }
 }
