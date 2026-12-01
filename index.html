@@ -217,16 +217,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
+      gap: 7px;
+      padding: 11px 16px;
       border-radius: var(--radius);
       font-family: var(--font-body);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
       transition: background-color 0.18s var(--ease-out-expo), color 0.18s var(--ease-out-expo), border-color 0.18s var(--ease-out-expo);
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -255,8 +256,8 @@
       background: transparent;
       color: var(--cobalt);
       border-color: var(--rule-strong);
-      padding: 9px 14px;
-      font-size: 0.84rem;
+      padding: 11px 13px;
+      font-size: 0.86rem;
     }
 
     .btn-quiet:hover {
@@ -426,14 +427,15 @@
 
     .flow-tab {
       font-family: var(--font-body);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: var(--radius);
       border: 1px solid var(--rule);
       background: var(--stone);
       color: var(--ink-muted);
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -1224,7 +1226,7 @@
             <div class="spec-meta-strip">
               <div>
                 <span class="spec-cell-label">Core Stack</span>
-                <span class="spec-cell-val">Laravel · React · TypeScript</span>
+                <span class="spec-cell-val">Laravel · React · TS</span>
               </div>
               <div>
                 <span class="spec-cell-label">Workflow</span>
@@ -1232,7 +1234,7 @@
               </div>
               <div>
                 <span class="spec-cell-label">Engagement</span>
-                <span class="spec-cell-val">Full-Time or $20/hr Sprints</span>
+                <span class="spec-cell-val">Full-Time &amp; $20/hr</span>
               </div>
             </div>
           </div>
@@ -1247,18 +1249,18 @@
                   </svg>
                   Architecture Walkthrough
                 </span>
-                <span class="demo-tag">INTERACTIVE DEMO · SIMULATED DATA</span>
+                <span class="demo-tag">SIMULATED DEMO</span>
               </div>
 
               <div class="flow-tabs" role="tablist" aria-label="Choose system architecture demo" style="margin-top: 14px;">
                 <button type="button" class="flow-tab" role="tab" id="tab-boskaos" aria-selected="true" data-flow="boskaos">
-                  Boskaos SPK &amp; Pusher
+                  Boskaos SPK Flow
                 </button>
                 <button type="button" class="flow-tab" role="tab" id="tab-hospital" aria-selected="false" data-flow="hospital">
-                  Hospital Lab REST API
+                  Hospital Lab API
                 </button>
                 <button type="button" class="flow-tab" role="tab" id="tab-who" aria-selected="false" data-flow="who">
-                  WHO Growth Mobile API
+                  WHO Mobile API
                 </button>
               </div>
 
