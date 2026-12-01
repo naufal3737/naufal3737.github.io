@@ -342,12 +342,44 @@
       line-height: 1.62;
     }
 
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 26px;
+    }
+
+    .hero-profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .hero-profile-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hero-profile-links a:hover {
+      color: var(--cobalt-deep);
+      border-bottom-color: var(--cobalt-deep);
     }
 
     .spec-meta-strip {
@@ -1195,31 +1227,35 @@
 
               <div class="status-bar" style="margin-top: 20px;">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span>AVAILABLE NOW · REMOTE FULL-TIME &amp; SPRINT CONTRACTS · GMT+7</span>
+                <span>AVAILABLE · REMOTE FULL-TIME &amp; SPRINTS · GMT+7</span>
               </div>
 
-              <div class="hero-cta-row">
-                <a href="mailto:naufalhanifian@gmail.com?subject=Engineering%20Role%20or%20Sprint%20Inquiry" class="btn btn-primary">
-                  Email Your Scope
-                  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" />
-                  </svg>
-                </a>
-                <a href="./cv.html" class="btn btn-secondary">
-                  View Printable CV
-                </a>
-                <a href="https://github.com/naufal3737" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">
-                  GitHub
-                  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
-                  </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/naufal-hanifian-600580262" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">
-                  LinkedIn
-                  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
-                  </svg>
-                </a>
+              <div class="hero-cta-group">
+                <div class="hero-cta-row">
+                  <a href="mailto:naufalhanifian@gmail.com?subject=Engineering%20Role%20or%20Sprint%20Inquiry" class="btn btn-primary">
+                    Email Your Scope
+                    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" />
+                    </svg>
+                  </a>
+                  <a href="./cv.html" class="btn btn-secondary">
+                    View Printable CV
+                  </a>
+                </div>
+                <div class="hero-profile-links">
+                  <a href="https://github.com/naufal3737" target="_blank" rel="noopener noreferrer">
+                    github.com/naufal3737
+                    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
+                    </svg>
+                  </a>
+                  <a href="https://www.linkedin.com/in/naufal-hanifian-600580262" target="_blank" rel="noopener noreferrer">
+                    LinkedIn Profile
+                    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M5 11L11 5M6 5h5v5" stroke-linecap="square" />
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -1619,8 +1655,8 @@
             idx: '01',
             name: 'Confirm DP',
             layer: 'Laravel Policy',
-            route: 'POST /api/orders/ORD-418/confirm-dp',
-            status: '200 OK · Auth: Admin',
+            route: 'POST /api/orders/418/confirm-dp',
+            status: '200 OK · Admin',
             explain: 'Admin validates down payment in the centralized dashboard; Laravel FormRequest verifies role permissions and wraps state change in a DB transaction.',
             payload: `{
   "order_code": "SPK-2026-0418",
