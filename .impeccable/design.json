@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T14:00:00Z",
+  "title": "Design System: Naufal Hanifian Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "blueprint-cobalt": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt",
+        "canonical": "#1b3b8c",
+        "tonalRamp": ["#0a1638", "#102354", "#132b68", "#1b3b8c", "#3556ab", "#6581c9", "#a3b7e6", "#d7e1f7"]
+      },
+      "signal-amber": {
+        "role": "secondary",
+        "displayName": "Signal Amber",
+        "canonical": "#d96b16",
+        "tonalRamp": ["#4a1e02", "#733004", "#9c4304", "#c2570b", "#d96b16", "#e59450", "#f0c194", "#fbf1e6"]
+      },
+      "drafting-stone": {
+        "role": "neutral",
+        "displayName": "Drafting Stone",
+        "canonical": "#efece4",
+        "tonalRamp": ["#14161a", "#2c2f36", "#43464e", "#6f6b62", "#9f988a", "#cfc9bc", "#efece4", "#f7f5ef"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Opening hero thesis headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Major section titles over 2px ink rules." },
+      "title": { "displayName": "Title", "purpose": "Organization names and dual-track headings." },
+      "body": { "displayName": "Body", "purpose": "Editorial narrative and engineering evidence (58-68ch)." },
+      "label": { "displayName": "Mono Data", "purpose": "Dates, API routes, HTTP statuses, JSON payloads, and stage numbers." }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Pipeline progress beam and interactive state transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "720px" },
+      { "name": "tablet", "value": "1024px" },
+      { "name": "desktop", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary cobalt CTA for high-intent outreach actions.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Email Your Scope<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M3 8h10M9 4l4 4-4 4\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #1b3b8c; color: #f7f5ef; border: 1px solid #1b3b8c; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #132b68; border-color: #132b68; } .ds-btn-primary:focus-visible { outline: 2px solid #1b3b8c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Parchment secondary button with 1px hairline border.",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\">View Printable CV</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #f7f5ef; color: #14161a; border: 1px solid #9f988a; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: background-color 0.18s, border-color 0.18s; } .ds-btn-secondary:hover { background: #e4dfd3; border-color: #14161a; } .ds-btn-secondary:focus-visible { outline: 2px solid #1b3b8c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Specification Header Bar",
+      "kind": "nav",
+      "refersTo": "spec-header",
+      "description": "Sticky full-bleed cobalt header carrying brand identity, section navigation, and primary CTA.",
+      "html": "<div class=\"ds-spec-header\"><span class=\"ds-brand\"><span class=\"ds-dot\"></span>Naufal Hanifian <span class=\"ds-div\">// FULL-STACK SYSTEMS</span></span><a href=\"#\" class=\"ds-hdr-cta\">Email Scope</a></div>",
+      "css": ".ds-spec-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #1b3b8c; color: #f7f5ef; border-bottom: 1px solid #132b68; font-family: 'Bricolage Grotesque', sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; } .ds-dot { width: 9px; height: 9px; background: #d96b16; border-radius: 1px; } .ds-div { font-family: 'Azeret Mono', monospace; font-size: 0.76rem; color: #d7e1f7; font-weight: 400; } .ds-hdr-cta { background: #f7f5ef; color: #132b68; padding: 7px 14px; border-radius: 2px; font-family: 'Public Sans', sans-serif; font-size: 0.84rem; font-weight: 600; text-decoration: none; }"
+    },
+    {
+      "name": "Pipeline Stage Control",
+      "kind": "custom",
+      "refersTo": "pipeline-stage",
+      "description": "Interactive architectural pipeline node toggling between drafting stone and active blueprint cobalt.",
+      "html": "<div class=\"ds-stage-pair\"><button class=\"ds-stage ds-stage-active\"><span class=\"ds-idx\">STAGE 01</span><span class=\"ds-name\">Confirm DP</span><span class=\"ds-layer\">Laravel Policy</span></button><button class=\"ds-stage\"><span class=\"ds-idx\">STAGE 02</span><span class=\"ds-name\">Generate PDFs</span><span class=\"ds-layer\">Queued Job</span></button></div>",
+      "css": ".ds-stage-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ds-stage { text-align: left; padding: 10px; border: 1px solid #cfc9bc; border-radius: 2px; background: #efece4; color: #14161a; display: flex; flex-direction: column; gap: 4px; cursor: pointer; font-family: 'Public Sans', sans-serif; } .ds-stage-active { background: #1b3b8c; border-color: #1b3b8c; color: #f7f5ef; } .ds-idx { font-family: 'Azeret Mono', monospace; font-size: 0.68rem; font-weight: 600; opacity: 0.8; } .ds-name { font-size: 0.82rem; font-weight: 700; } .ds-layer { font-family: 'Azeret Mono', monospace; font-size: 0.67rem; color: #9c4304; } .ds-stage-active .ds-layer { color: #ffd3a8; }"
+    },
+    {
+      "name": "Status Availability Strip",
+      "kind": "chip",
+      "refersTo": "pipeline-stage",
+      "description": "Warm amber availability indicator and simulated-demo disclosure tag.",
+      "html": "<span class=\"ds-status\"><span class=\"ds-status-dot\"></span>AVAILABLE NOW · REMOTE FULL-TIME &amp; SPRINT CONTRACTS</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; background: #fbf1e6; color: #9c4304; border: 1px solid #e5b78c; border-radius: 2px; font-family: 'Azeret Mono', monospace; font-size: 0.74rem; font-weight: 500; } .ds-status-dot { width: 8px; height: 8px; background: #d96b16; border-radius: 1px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Production Work-Order Dossier",
+    "overview": "This portfolio treats software engineering proof like a real industrial specification sheet and workshop work-order (SPK) dossier rather than a soft SaaS marketing page. It pairs warm unbleached drafting stock with full-bleed structural blueprint cobalt, sharp mechanical corners, and an interactive architecture walkthrough directly inside the first viewport. It intentionally rejects both generic white-and-teal SaaS card grids and dark neon cyberpunk developer portfolios. Structure comes from 1px drafting hairlines, tonal paper layering, tabular engineering metadata, and direct live-system evidence.",
+    "keyCharacteristics": [
+      "Warm unbleached drafting-paper ground paired with full-bleed blueprint-cobalt specification bands",
+      "Flat tonal layering and crisp 1px hairline rules instead of soft blur drop shadows",
+      "Interactive architecture pipeline workbench in the hero clearly marked as simulated data",
+      "Asymmetric production ledger rows replacing generic equal-size project cards"
+    ],
+    "rules": [
+      {
+        "name": "The Tinted-On-Cobalt Rule",
+        "body": "Secondary text on Blueprint Cobalt surfaces always uses Cobalt Ink Muted (cobalt-ink-muted), never neutral gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal-Only Amber Rule",
+        "body": "Signal Amber appears exclusively on live availability indicators, simulated-demo disclosure tags, and stage layer labels—never as decorative section fills or large headlines.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heading-Leads Rule",
+        "body": "Never place an eyebrow or kicker above any h1 or h2. Headings carry their own authority; availability badges sit beneath the thesis or inside metadata strips.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real-Data Mono Rule",
+        "body": "Azeret Mono is reserved for genuine data (dates, routes, status codes, JSON, stage numbers, stack pills)—never as decorative body copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Blur Dossier Rule",
+        "body": "Depth comes from paper tone and 1px hairline structure, never from floating SaaS cards or offset block shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every browser surface themed (cobalt ::selection, custom stone/cobalt scrollbar, tabular-nums on dates/indices, visible 2px focus rings).",
+      "Do label every demonstration widget explicitly as simulated data and preserve 100% factual accuracy on shipped systems.",
+      "Do preserve flat tonal layering and 1px hairline dividers when adding future case studies or pages."
+    ],
+    "donts": [
+      "Don't add eyebrows/kickers above headings or convert the production ledger back into equal-size floating SaaS cards.",
+      "Don't introduce gradients, neon glow, glassmorphism, soft drop shadows, or Unicode symbols in place of drawn SVG icons.",
+      "Don't invent client testimonials, star ratings, or unverified metrics."
+    ]
+  }
+}
